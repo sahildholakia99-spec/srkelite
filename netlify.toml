@@ -1,0 +1,19 @@
+# SRK Revenue Intelligence — Netlify configuration
+# Single self-contained app: no build step needed, just publish the folder.
+
+[build]
+  publish = "."
+  command = ""
+
+# Production security headers applied to every response.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    # CSP allows: the inlined app, Google Fonts, the Apps Script backend, and IP lookup.
+    # If the dashboard loads but can't reach data after deploy, relax/remove this line first.
+    Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self' https://script.google.com https://*.googleusercontent.com https://api.ipify.org https://ipapi.co"
